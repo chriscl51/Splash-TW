@@ -56,6 +56,9 @@ public struct ProfileView: View {
                 Text(L10n.text(.profileAbout, language))
             }
         }
+        // Regular days keep the standard grouped background; Christmas shows the snow behind.
+        .scrollContentBackground(NLSeason.isChristmas ? .hidden : .automatic)
+        .background(NLPageBackground())
         .navigationTitle(L10n.text(.profileTitle, language))
         .tint(Color.nlTeal)
     }

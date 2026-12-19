@@ -56,8 +56,6 @@ public enum L10n {
         case profileTitle, profileLanguage, profileBaseCity, profileBaseCityNote
         case profileAbout, profileSampleNote, profileVersion
         case profileSeasonalIcon, profileSeasonalIconNote
-        // Seasonal icon prompt
-        case seasonalPromptTitle, seasonalPromptBody, seasonalPromptYes, seasonalPromptNo
         // Shared
         case sampleBadge
         // Notifications
@@ -355,11 +353,7 @@ public enum L10n {
         .profileSampleNote: t("This is an early version. Prices, times and seats are sample data, and checkout is a demo.", "這是早期版本。價格、時刻與名額都是示範資料，結帳也是示範流程。", "これは初期バージョンです。料金・時間・空席はサンプルで、決済もデモです。", "초기 버전입니다. 가격·시간·좌석은 샘플 데이터이며 결제도 데모입니다."),
         .profileVersion: t("Version", "版本", "バージョン", "버전"),
         .profileSeasonalIcon: t("Holiday icons", "節慶主題 icon", "季節のアイコン", "시즌 아이콘"),
-        .profileSeasonalIconNote: t("Switches the app icon for holidays, like a Santa hat from Dec 1 to Jan 6, and back again afterwards.", "節慶期間自動換上主題 icon，例如 12/1 到 1/6 的聖誕帽，結束後自動換回。", "祝日シーズンにアプリのアイコンを切り替えます（例：12/1〜1/6はサンタ帽）。期間後は元に戻ります。", "명절 시즌에 앱 아이콘을 바꿔요(예: 12/1~1/6 산타 모자). 기간이 끝나면 원래대로 돌아와요."),
-        .seasonalPromptTitle: t("Holiday icon is here!", "節慶 icon 來了！", "ホリデーアイコンが登場！", "홀리데이 아이콘이 왔어요!"),
-        .seasonalPromptBody: t("Give the app icon a Santa hat until Jan 6? It switches back on its own afterwards.", "要讓 app icon 戴上聖誕帽到 1/6 嗎？之後會自動換回原本的 icon。", "1月6日までアプリのアイコンにサンタ帽をかぶせますか？期間後は自動で元に戻ります。", "1월 6일까지 앱 아이콘에 산타 모자를 씌울까요? 이후 자동으로 원래대로 돌아와요."),
-        .seasonalPromptYes: t("Yes, switch", "好，換上", "切り替える", "바꿀게요"),
-        .seasonalPromptNo: t("Not now", "先不要", "今はしない", "나중에"),
+        .profileSeasonalIconNote: t("Switches the app icon for holidays, like a snowman from Dec 1 to Jan 6, and back again afterwards.", "節慶期間自動換上主題 icon，例如 12/1 到 1/6 的雪人，結束後自動換回。", "祝日シーズンにアプリのアイコンを切り替えます（例：12/1〜1/6は雪だるま）。期間後は元に戻ります。", "명절 시즌에 앱 아이콘을 바꿔요(예: 12/1~1/6 눈사람). 기간이 끝나면 원래대로 돌아와요."),
 
         .sampleBadge: t("Sample data", "示範資料", "サンプルデータ", "샘플 데이터"),
 

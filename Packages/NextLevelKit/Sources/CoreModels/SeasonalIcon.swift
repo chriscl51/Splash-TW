@@ -3,7 +3,7 @@ import Foundation
 /// Holiday app icons. Each case maps to an alternate icon set in the app's
 /// Assets catalog and a date window (Asia/Taipei).
 public enum SeasonalIcon: String, CaseIterable, Sendable {
-    /// Santa hat: December 1 through January 6.
+    /// Splash snowman: December 1 through January 6.
     case christmas
 
     /// Name of the alternate icon set in Assets.xcassets (must also be listed in

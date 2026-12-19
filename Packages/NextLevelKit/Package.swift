@@ -22,7 +22,7 @@ let package = Package(
         .target(name: "DataServices", dependencies: ["CoreModels", "AppStrings"]),
 
         // MARK: Shared UI layer
-        .target(name: "DesignSystem"),
+        .target(name: "DesignSystem", dependencies: ["CoreModels"]),
         .target(name: "AppEnvironment", dependencies: ["CoreModels", "DataServices"]),
 
         // MARK: Features (never import each other)

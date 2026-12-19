@@ -20,13 +20,10 @@ public struct AppRootView: View {
 
     @AppStorage("nl.language") private var languageRaw: String = AppLanguage.systemDefault.rawValue
     @AppStorage("nl.baseCity") private var baseCityRaw: String = BaseCity.taipei.rawValue
-    /// Opt-in for holiday icons. Off until the visitor says yes (prompt or Profile toggle).
-    @AppStorage("nl.seasonalIcons") private var seasonalIconsEnabled = false
-    /// The season the visitor was last asked about, so the prompt shows once per season.
-    @AppStorage("nl.seasonalPromptedKey") private var seasonalPromptedKey = ""
+    /// Holiday icons switch on and off automatically; visitors can opt out in Profile.
+    @AppStorage("nl.seasonalIcons") private var seasonalIconsEnabled = true
 
     @Environment(\.scenePhase) private var scenePhase
-    @State private var seasonalPrompt: SeasonalIcon?
 
     @State private var store: BookingStore
     @State private var filterStore = FilterStore()
@@ -121,53 +118,16 @@ public struct AppRootView: View {
         .onChange(of: router.pendingExperience?.id, initial: true) { _, _ in
             openPendingExperience()
         }
-        // Holiday icon: check each time the app comes to the foreground.
+        // Holiday icon: each time the app comes to the foreground, switch to the
+        // seasonal icon in season and back to the main icon once it's over.
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard phase == .active else { return }
-            Task { await checkSeasonalIcon() }
+            Task { await AppIconController.applySeason(enabled: seasonalIconsEnabled) }
         }
         // Profile toggle: apply or undo right away.
         .onChange(of: seasonalIconsEnabled) { _, enabled in
             Task { await AppIconController.applySeason(enabled: enabled) }
         }
-        .alert(
-            L10n.text(.seasonalPromptTitle, language),
-            isPresented: Binding(
-                get: { seasonalPrompt != nil },
-                set: { if !$0 { seasonalPrompt = nil } }
-            )
-        ) {
-            Button(L10n.text(.seasonalPromptYes, language)) {
-                markSeasonalPromptShown()
-                seasonalIconsEnabled = true
-            }
-            Button(L10n.text(.seasonalPromptNo, language), role: .cancel) {
-                markSeasonalPromptShown()
-            }
-        } message: {
-            Text(L10n.text(.seasonalPromptBody, language))
-        }
-    }
-
-    /// In season: switch if the visitor already opted in, otherwise ask once per season.
-    /// Out of season: switch back to the main icon.
-    private func checkSeasonalIcon() async {
-        let now = Date()
-        if let season = SeasonalIcon.active(on: now),
-           !seasonalIconsEnabled,
-           AppIconController.supportsAlternateIcons,
-           seasonalPromptedKey != season.seasonKey(for: now) {
-            seasonalPrompt = season
-            return
-        }
-        await AppIconController.applySeason(enabled: seasonalIconsEnabled, now: now)
-    }
-
-    private func markSeasonalPromptShown() {
-        if let season = seasonalPrompt ?? SeasonalIcon.active(on: Date()) {
-            seasonalPromptedKey = season.seasonKey(for: Date())
-        }
-        seasonalPrompt = nil
     }
 
     private func openPendingExperience() {

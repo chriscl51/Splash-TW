@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Big turquoise call-to-action.
+/// Big call-to-action: turquoise, or holly red with a frosty rim at Christmas.
 public struct NLPrimaryButtonStyle: ButtonStyle {
     private let fullWidth: Bool
 
@@ -17,7 +17,20 @@ public struct NLPrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 15)
             .padding(.horizontal, 26)
             .frame(maxWidth: fullWidth ? .infinity : nil)
-            .background(Color.nlTeal, in: Capsule())
+            .background {
+                if NLSeason.isChristmas {
+                    Capsule()
+                        .fill(LinearGradient(
+                            colors: [Color(hex: 0xE0304A), Color.nlHolly],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ))
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.55), lineWidth: 1.5))
+                        .shadow(color: Color.nlHolly.opacity(0.35), radius: 8, y: 4)
+                } else {
+                    Capsule().fill(Color.nlTeal)
+                }
+            }
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
     }
@@ -113,7 +126,7 @@ public struct NLCard<Content: View>: View {
     }
 }
 
-/// Section heading.
+/// Section heading, with a small holly-red snowflake at Christmas.
 public struct NLSectionTitle: View {
     private let text: String
 
@@ -122,10 +135,18 @@ public struct NLSectionTitle: View {
     }
 
     public var body: some View {
-        Text(text)
-            .font(.nlSection)
-            .foregroundStyle(Color.nlDeep)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(spacing: 6) {
+            if NLSeason.isChristmas {
+                Image(systemName: "snowflake")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.nlHolly)
+                    .accessibilityHidden(true)
+            }
+            Text(text)
+                .font(.nlSection)
+                .foregroundStyle(Color.nlDeep)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

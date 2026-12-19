@@ -54,7 +54,7 @@ public struct TripsView: View {
                 .scrollContentBackground(.hidden)
             }
         }
-        .background(Color.nlSand.ignoresSafeArea())
+        .background(NLPageBackground())
         .navigationTitle(L10n.text(.tripsTitle, language))
         .navigationDestination(for: UUID.self) { id in
             TripDetailView(bookingID: id)

@@ -44,7 +44,7 @@ public struct ExperienceDetailView: View {
                 .padding(NLMetrics.pagePadding)
             }
         }
-        .background(Color.nlSand.ignoresSafeArea())
+        .background(NLPageBackground())
         .ignoresSafeArea(edges: .top)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)

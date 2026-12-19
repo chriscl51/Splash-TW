@@ -23,7 +23,7 @@ struct TripDetailView: View {
                 ContentUnavailableView(L10n.text(.tripsEmptyTitle, language), systemImage: "ticket")
             }
         }
-        .background(Color.nlSand.ignoresSafeArea())
+        .background(NLPageBackground())
         .navigationBarTitleDisplayMode(.inline)
     }
 

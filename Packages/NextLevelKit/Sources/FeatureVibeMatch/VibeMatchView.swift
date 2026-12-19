@@ -35,7 +35,7 @@ public struct VibeMatchView: View {
             .padding(NLMetrics.pagePadding)
             .animation(.easeInOut, value: step)
         }
-        .background(Color.nlSand.ignoresSafeArea())
+        .background(NLPageBackground())
         .navigationTitle(L10n.text(.matchTitle, language))
         .task {
             if experiences.isEmpty {

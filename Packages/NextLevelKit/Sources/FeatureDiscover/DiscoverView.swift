@@ -53,7 +53,15 @@ public struct DiscoverView: View {
         ZStack(alignment: .top) {
             Color.nlDeep.ignoresSafeArea()
             content(visible: visible, filter: current)
+            if NLSeason.isChristmas {
+                SnowfallView(flakeCount: 45, opacity: 0.7)
+                    .ignoresSafeArea()
+            }
             VStack(spacing: 0) {
+                if NLSeason.isChristmas {
+                    NLGarland()
+                        .padding(.horizontal, NLMetrics.pagePadding)
+                }
                 header(activeCount: current.activeCount)
                 QuickFilterBar(filter: filter, language: language, now: now) {
                     showDatePicker = true
@@ -162,10 +170,17 @@ public struct DiscoverView: View {
 
     private func header(activeCount: Int) -> some View {
         HStack(spacing: 10) {
-            // Follows the Display Name set in Xcode.
-            Text(verbatim: AppInfo.displayName)
-                .font(.system(.title3, design: .rounded).weight(.heavy))
-                .foregroundStyle(.white)
+            HStack(spacing: 6) {
+                if NLSeason.isChristmas {
+                    Image(systemName: "snowflake")
+                        .foregroundStyle(Color(hex: 0x3ED3CB))
+                        .accessibilityHidden(true)
+                }
+                // Follows the Display Name set in Xcode.
+                Text(verbatim: AppInfo.displayName)
+                    .foregroundStyle(.white)
+            }
+            .font(.system(.title3, design: .rounded).weight(.heavy))
 
             Spacer()
 
@@ -233,9 +248,9 @@ public struct DiscoverView: View {
         action: @escaping @MainActor () -> Void
     ) -> some View {
         VStack(spacing: 14) {
-            Image(systemName: "water.waves")
+            Image(systemName: NLSeason.isChristmas ? "snowflake" : "water.waves")
                 .font(.system(size: 44))
-                .foregroundStyle(Color.nlTeal)
+                .foregroundStyle(NLSeason.isChristmas ? Color(hex: 0x3ED3CB) : Color.nlTeal)
             Text(title)
                 .font(.nlTitle)
                 .foregroundStyle(.white)
@@ -274,6 +289,7 @@ private struct HeaderButtonStyle: ButtonStyle {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(.ultraThinMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(.white.opacity(NLSeason.isChristmas ? 0.35 : 0), lineWidth: 1))
             .environment(\.colorScheme, .dark)
             .opacity(configuration.isPressed ? 0.7 : 1)
     }

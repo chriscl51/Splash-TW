@@ -56,7 +56,7 @@ public struct BookingView: View {
                     form
                 }
             }
-            .background(Color.nlSand.ignoresSafeArea())
+            .background(NLPageBackground())
             .navigationTitle(L10n.text(.bookingTitle, language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
