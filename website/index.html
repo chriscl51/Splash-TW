@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash｜用照片挑選台灣的水上體驗</title>
+<meta name="description" content="Splash 是給外國自由行旅客的 iOS App：滑照片、配對心情、一頁完成預訂台灣的水上體驗。本頁同時是期末專題的學期工作報告。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Splash<span>.</span></a>
+    <a class="link" href="#problem">問題</a>
+    <a class="link" href="#features">功能</a>
+    <a class="link" href="#demo">截圖</a>
+    <a class="link" href="#presskit">Press Kit</a>
+    <span class="nav-sep"></span>
+    <span class="nav-label">報告</span>
+    <a class="link" href="#journey">01 構想</a>
+    <a class="link" href="#architecture">02 架構</a>
+    <a class="link" href="#ui">03 UI</a>
+    <a class="link" href="#agent">04 Agent</a>
+    <a class="link" href="#reflection">05 反思</a>
+  </div>
+</nav>
+
+<!-- ===== 主視覺 ===== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" style="color:#7FE0D6">iOS App · 期末專題</span>
+      <h1>看照片，就知道<br>想去哪一片水。</h1>
+      <p class="lead">Splash 幫來台灣自由行的外國旅客，用照片找到適合自己的水上體驗：和海龜游泳、千米斷崖下划獨木舟、日出 SUP……從心動到拿到票，都在同一個 App 裡完成。</p>
+      <div class="btns">
+        <a class="btn primary" href="#features">看看怎麼用</a>
+        <a class="btn ghost" href="#report">學期工作報告</a>
+      </div>
+    </div>
+    <div class="splash-stage" id="splashStage">
+      <canvas id="splashCanvas" aria-hidden="true"></canvas>
+      <img id="splashIcon" class="splash-icon" src="images/splash-icon.png" alt="Splash App 圖示">
+      <button type="button" id="splashReplay" class="splash-replay" aria-label="重播跳水動畫">↻ 再看一次</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 問題與價值 ===== -->
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow">為誰解決什麼問題</span>
+    <h2>外國旅客唸不出地名，也就想像不出那裡好玩在哪。</h2>
+    <p class="lead">台灣有很多很棒的水上活動，但資訊多半以地名、縣市為主，而且分散在不同業者的網站上。對不熟台灣的旅客來說，「Xiuguluan」三個字什麼都說明不了，要比較時間、價格、能不能游泳，還得一家一家問。</p>
+    <div class="todo-box"><span class="todo">待補</span> 加一句真實依據：例如訪談或試用者的原話、你觀察到的旅客訂位方式。</div>
+
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card">
+        <span class="icon">📸</span>
+        <h3>照片先說話</h3>
+        <p>每個體驗都用一張全螢幕照片和「動詞＋畫面」的標題呈現，例如「和野生海龜一起游泳」。地名只是補充資訊，放在最後。</p>
+      </div>
+      <div class="card">
+        <span class="icon">✨</span>
+        <h3>3 張照片，配對你的心情</h3>
+        <p>不知道要選什麼？回答 3 題照片選擇題（想要哪種水、什麼感覺、多少時間），立刻得到 3 個推薦。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🎟️</span>
+        <h3>一頁完成預訂</h3>
+        <p>日期 → 時段 → 人數 → 付款，全部在同一頁。完成後直接拿到 QR 票券，出發前還會收到提醒。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 功能介紹 ===== -->
+<section class="alt" id="features">
+  <div class="wrap">
+    <span class="eyebrow">功能介紹</span>
+    <h2>從「好想去」到「拿到票」</h2>
+    <p class="lead">App 有四個分頁：探索、配對、我的行程、個人設定。以下依照旅客實際使用的順序介紹。</p>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card">
+        <span class="icon">🌊</span>
+        <h3>探索：全螢幕照片牆</h3>
+        <p>往上滑看下一個體驗，點進去看細節。可以用感覺來篩選：水域類型、時段、人數、預算、交通時間、日期。每張卡片會顯示最近一個還有名額的場次。</p>
+        <p><b>找不到結果時</b>，App 會建議放寬哪一個條件能找回最多結果，不會只丟給你一個空白頁。</p>
+      </div>
+      <div class="card">
+        <span class="icon">✨</span>
+        <h3>配對：照片心理測驗</h3>
+        <p>三題照片選擇：哪一種水在召喚你？（大海、溪谷、湖泊、溫泉）你想要什麼樣的感覺？你有多少時間？依照片代表的特質排序，推薦最適合的 3 個體驗。</p>
+      </div>
+      <div class="card">
+        <span class="icon">📖</span>
+        <h3>體驗詳情：先說你會做什麼</h3>
+        <p>第一件事就回答「我會做什麼？」，接著是當天行程、包含項目、要帶什麼、退款與天候政策和評價。地名和集合地點放在最後，看完前面的內容，它才有意義。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🎟️</span>
+        <h3>一頁預訂與 QR 票券</h3>
+        <p>在探索頁選過的日期、人數會自動帶入預訂頁。完成付款（目前為示範流程，不會真的扣款）後，自動跳到「我的行程」顯示票券。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🗓️</span>
+        <h3>我的行程：改期、取消、提醒</h3>
+        <p>看即將出發與已結束的行程，出示 QR 票券、更改日期或取消。預訂時會自動排好出發前的本機通知，改期或取消時一併更新。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🌏</span>
+        <h3>四種語言，隨時切換</h3>
+        <p>English、中文、日本語、한국어。在個人頁切換後所有畫面立即更新；中文還會換成中文版的主視覺照片。也可以設定出發城市，交通時間會跟著改變。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🗣️</span>
+        <h3>Siri 與 Spotlight</h3>
+        <p>對 Siri 說「找水上體驗」，可依心情、時間、水域、出發城市與會不會游泳來找；也能問「我的下一趟行程」。體驗也會出現在 Spotlight 搜尋裡，點一下直接打開。</p>
+      </div>
+      <div class="card">
+        <span class="icon">⛄</span>
+        <h3>節慶主題</h3>
+        <p>12 月 1 日到 1 月 6 日，整個 App 換上聖誕造型：午夜藍與冬青紅配色、霜白背景上飄著細雪、標題旁多一片雪花。季節結束後自動換回平常的樣子。</p>
+        <p>App 圖示也會自動換成雪人版；不想換的話，可以在個人頁關掉。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 截圖與示範 ===== -->
+<section id="demo">
+  <div class="wrap">
+    <span class="eyebrow">截圖與示範</span>
+    <h2>核心流程：滑 → 看 → 訂 → 出發</h2>
+    <p class="lead">以下是實際 App 畫面（非設計稿），在 iPhone 18 Pro 模擬器上拍攝。12 月拍攝，所以看得到聖誕節慶主題。</p>
+
+    <div class="phones" style="margin-top:28px">
+      <figure><img class="shot" src="images/web/01-discover.jpg" alt="探索頁" loading="lazy"><figcaption>往上滑，用感覺篩選</figcaption></figure>
+      <figure><img class="shot" src="images/web/02-match.jpg" alt="配對頁：哪一種水在召喚你" loading="lazy"><figcaption>3 張照片配對心情</figcaption></figure>
+      <figure><img class="shot" src="images/web/03-detail.jpg" alt="體驗詳情頁" loading="lazy"><figcaption>先說你會做什麼</figcaption></figure>
+      <figure><img class="shot" src="images/web/04-booking.jpg" alt="一頁預訂：日期、時段、人數" loading="lazy"><figcaption>一頁完成</figcaption></figure>
+      <figure><img class="shot" src="images/web/05-ticket.jpg" alt="預訂完成與 QR 票券" loading="lazy"><figcaption>改期、取消、提醒</figcaption></figure>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div>
+        <h3>示範影片</h3>
+        <div class="slot wide"><b>示範影片（1–2 分鐘）</b>完整走一次：探索 → 詳情 → 預訂 → 票券<br>也當作現場展示失敗時的備案</div>
+      </div>
+      <div>
+        <h3>更多畫面</h3>
+        <div class="phones">
+          <figure><img class="shot" src="images/web/06-empty.jpg" alt="找不到結果時建議移除 Thrill 條件" loading="lazy"><figcaption>找不到結果：建議放寬哪個條件</figcaption></figure>
+          <figure><div class="slot phone"><b>Siri</b>找水上體驗</div><figcaption>Siri</figcaption></figure>
+          <figure><img class="shot" src="images/web/09-japanese.jpg" alt="日文介面的體驗詳情頁" loading="lazy"><figcaption>日本語介面</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12 個體驗 ===== -->
+<section class="alt" id="experiences">
+  <div class="wrap">
+    <span class="eyebrow">目前收錄</span>
+    <h2>12 個精選水上體驗</h2>
+    <p class="lead">只做水上活動、只放 12 個：寧可每個都講清楚，也不要一長串名單。</p>
+    <div class="chips" style="margin-top:20px">
+      <span class="chip">🐢 和野生海龜一起游泳・小琉球</span>
+      <span class="chip">🐠 熱帶珊瑚礁浮潛・墾丁</span>
+      <span class="chip">🐋 火山島賞鯨豚・龜山島</span>
+      <span class="chip">🛶 千米斷崖下划獨木舟・清水斷崖</span>
+      <span class="chip">🤿 火山岩海灣浮潛・龍洞</span>
+      <span class="chip">🏄 黑沙灘第一道浪・外澳</span>
+      <span class="chip">🚣 大理石峽谷泛舟 22 公里・秀姑巒溪</span>
+      <span class="chip">🧗 叢林溪谷溯溪跳潭・烏來</span>
+      <span class="chip">🌉 吊橋下划 SUP・碧潭</span>
+      <span class="chip">🌅 日出高山湖泊 SUP・日月潭</span>
+      <span class="chip">♨️ 清澈溫泉・礁溪</span>
+      <span class="chip">🟤 灰色泥漿溫泉・關子嶺</span>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:.92rem">目前價格、場次、名額與業者均為示範資料，App 畫面會顯示「Sample data」標示。</p>
+  </div>
+</section>
+
+<!-- ===== Press Kit ===== -->
+<section id="presskit">
+  <div class="wrap">
+    <span class="eyebrow">Press Kit</span>
+    <h2>宣傳素材</h2>
+    <p class="lead">想介紹 Splash？以下素材可以自由使用。</p>
+
+    <h3 style="margin-top:32px">App 圖示</h3>
+    <div class="grid" style="max-width:560px;grid-template-columns:1fr 1fr">
+      <figure class="kit-item">
+        <img src="images/splash-icon.png" alt="Splash 圖示：青綠色水滴與 Splash 字樣">
+        <figcaption><b>一般圖示</b>　1024×1024 PNG<br><a href="images/splash-icon.png" download>下載</a></figcaption>
+      </figure>
+      <figure class="kit-item">
+        <img src="images/splash-icon-holiday.png" alt="Splash 節慶圖示：雪人造型的水滴">
+        <figcaption><b>節慶圖示</b>（12/1–1/6 自動切換）1024×1024 PNG<br><a href="images/splash-icon-holiday.png" download>下載</a></figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:40px">產品簡介</h3>
+    <div class="grid" style="gap:14px">
+      <div class="copybox"><button onclick="copyText(this)">複製</button><b>一句話</b><p data-copy>Splash：看照片挑選台灣的水上體驗，一頁完成預訂。</p></div>
+      <div class="copybox"><button onclick="copyText(this)">複製</button><b>短版（約 60 字）</b><p data-copy>Splash 是給外國自由行旅客的 iOS App。用全螢幕照片和三題照片配對，找到適合自己的水上體驗，從選日期到拿到 QR 票券都在同一頁完成，支援英、中、日、韓四種語言。</p></div>
+      <div class="copybox"><button onclick="copyText(this)">複製</button><b>長版</b><p data-copy>台灣有許多精彩的水上活動，但對外國旅客而言，陌生的地名很難讓人聯想到那裡能做什麼。Splash 反過來從「體驗」出發：每個活動以一張照片和一句「動詞＋畫面」的標題呈現，例如和野生海龜一起游泳、在千米斷崖下划獨木舟。不知道怎麼選時，三題照片選擇題就能推薦 3 個最適合的體驗。選定後，日期、時段、人數與付款都在同一頁完成，票券與出發提醒會自動出現在「我的行程」。App 支援英文、中文、日文、韓文，也可以用 Siri 尋找體驗。</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">基本資訊</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th style="width:30%">項目</th><th>內容</th></tr>
+        <tr><td>App 名稱</td><td>Splash</td></tr>
+        <tr><td>平台</td><td>iPhone，iOS 17 以上</td></tr>
+        <tr><td>語言</td><td>English、中文、日本語、한국어</td></tr>
+        <tr><td>類別</td><td>旅遊</td></tr>
+        <tr><td>目前狀態</td><td>課程期末專題，示範版（示範資料、示範付款）</td></tr>
+        <tr><td>開發者</td><td><span class="todo">待補：姓名／學號／課程名稱</span></td></tr>
+        <tr><td>聯絡方式</td><td><span class="todo">待補</span></td></tr>
+        <tr><td>原始碼</td><td><a href="https://github.com/chriscl51/Splash-TW">github.com/chriscl51/Splash-TW</a></td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:40px">截圖下載</h3>
+    <div class="phones">
+      <figure><a href="images/01-discover.png" download><img class="shot" src="images/web/01-discover.jpg" alt="Splash 截圖：探索" loading="lazy"></a><figcaption>探索・1206×2622 PNG<br><a href="images/01-discover.png" download>下載</a></figcaption></figure>
+      <figure><a href="images/02-match.png" download><img class="shot" src="images/web/02-match.jpg" alt="Splash 截圖：配對" loading="lazy"></a><figcaption>配對・1206×2622 PNG<br><a href="images/02-match.png" download>下載</a></figcaption></figure>
+      <figure><a href="images/03-detail.png" download><img class="shot" src="images/web/03-detail.jpg" alt="Splash 截圖：詳情" loading="lazy"></a><figcaption>詳情・1206×2622 PNG<br><a href="images/03-detail.png" download>下載</a></figcaption></figure>
+      <figure><a href="images/04-booking.png" download><img class="shot" src="images/web/04-booking.jpg" alt="Splash 截圖：預訂" loading="lazy"></a><figcaption>預訂・1206×2622 PNG<br><a href="images/04-booking.png" download>下載</a></figcaption></figure>
+      <figure><a href="images/05-ticket.png" download><img class="shot" src="images/web/05-ticket.jpg" alt="Splash 截圖：票券" loading="lazy"></a><figcaption>票券・1206×2622 PNG<br><a href="images/05-ticket.png" download>下載</a></figcaption></figure>
+    </div>
+    <div class="btns"><a class="btn dark" href="#">下載全部素材（ZIP）</a> <span class="todo" style="align-self:center">待補：打包 press-kit.zip</span></div>
+
+    <h3 style="margin-top:40px">品牌色</h3>
+    <div class="grid g6">
+      <div class="swatch"><div style="background:#062B4A"></div><p><b>Deep</b> #062B4A<br>背景、主要文字</p></div>
+      <div class="swatch"><div style="background:#0B5FA5"></div><p><b>Ocean</b> #0B5FA5<br>主品牌藍</p></div>
+      <div class="swatch"><div style="background:#12A89D"></div><p><b>Teal</b> #12A89D<br>按鈕、選取狀態</p></div>
+      <div class="swatch"><div style="background:#F6F1E7"></div><p><b>Sand</b> #F6F1E7<br>頁面背景</p></div>
+      <div class="swatch"><div style="background:#F0604D"></div><p><b>Coral</b> #F0604D<br>警示、額滿、取消</p></div>
+      <div class="swatch"><div style="background:#FFC94A"></div><p><b>Sun</b> #FFC94A<br>重點、徽章</p></div>
+    </div>
+    <h3 style="margin-top:28px">節慶配色（12/1–1/6）</h3>
+    <div class="grid g6">
+      <div class="swatch"><div style="background:#0B1F4D"></div><p><b>Midnight</b> #0B1F4D<br>取代 Deep</p></div>
+      <div class="swatch"><div style="background:#0E9A92"></div><p><b>Teal</b> #0E9A92<br>按鈕、選取狀態</p></div>
+      <div class="swatch"><div style="background:#F1F5FB"></div><p><b>Snow</b> #F1F5FB<br>取代 Sand</p></div>
+      <div class="swatch"><div style="background:#C8102E"></div><p><b>Holly</b> #C8102E<br>主要按鈕、雪花</p></div>
+      <div class="swatch"><div style="background:#1E6B4A"></div><p><b>Pine</b> #1E6B4A<br>節慶點綴</p></div>
+      <div class="swatch"><div style="background:#F4C542"></div><p><b>Gold Star</b> #F4C542<br>重點、徽章</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 學期工作報告 ================= -->
+<section class="report-hero" id="report">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#7FE0D6">學期工作報告 · 對內</span>
+    <h1 style="font-size:clamp(2rem,4vw,2.8rem)">從台灣好行巴士，到一頁訂好水上體驗</h1>
+    <p class="lead">這學期做了兩個版本。期中的 Explore Taiwan 幫外國旅客搭台灣好行；聽完老師的回饋後，我把範圍縮小到一種活動、把「快速訂購」當成核心，重新做出 Splash。這一頁說明我怎麼做決定、怎麼搭配 AI 開發，以及怎麼驗證成果。</p>
+    <div class="grid g4" style="margin-top:28px">
+      <div class="card stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)"><div class="n" style="color:#7FE0D6">2</div><div class="l" style="color:#CFE3F2">個版本（期中→期末）</div></div>
+      <div class="card stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)"><div class="n" style="color:#7FE0D6">12</div><div class="l" style="color:#CFE3F2">個 Swift Package 模組</div></div>
+      <div class="card stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)"><div class="n" style="color:#7FE0D6">117</div><div class="l" style="color:#CFE3F2">個測試函式</div></div>
+      <div class="card stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)"><div class="n" style="color:#7FE0D6">4</div><div class="l" style="color:#CFE3F2">種介面語言</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="report-layout">
+  <aside class="toc">
+    <a href="#journey"><span class="num">1</span>從構想到實作</a>
+    <a class="sub" href="#midterm">期中版本</a>
+    <a class="sub" href="#feedback">老師回饋與轉向</a>
+    <a class="sub" href="#naming">名稱的演進</a>
+    <a class="sub" href="#scope">新範圍：做／不做</a>
+    <a class="sub" href="#process">線框圖、原型、回饋</a>
+    <a class="sub" href="#timeline">工作時間軸</a>
+    <a href="#architecture"><span class="num">2</span>架構與技術</a>
+    <a class="sub" href="#modules">模組分層</a>
+    <a class="sub" href="#dataflow">資料流</a>
+    <a class="sub" href="#tech">技術選擇</a>
+    <a href="#ui"><span class="num">3</span>UI 結構</a>
+    <a href="#agent"><span class="num">4</span>Agent 協作與驗證</a>
+    <a class="sub" href="#agent-method">工作方法</a>
+    <a class="sub" href="#agent-evidence">證據</a>
+    <a class="sub" href="#tests">測試</a>
+    <a href="#reflection"><span class="num">5</span>成果與反思</a>
+    <a class="sub" href="#decisions">重要取捨</a>
+    <a class="sub" href="#limits">限制與下一步</a>
+  </aside>
+
+  <main class="report-main">
+
+    <!-- ================= 1 ================= -->
+    <section id="journey">
+      <span class="eyebrow">01 · 從構想到實作</span>
+      <h2>同一個問題，兩次解法</h2>
+      <p>兩個版本想解決的是同一件事：<b>外國旅客看到一整排唸不出來的地名，無法聯想那裡有什麼好玩的。</b>不同的是切入點和範圍。</p>
+
+      <h3 id="midterm" style="margin-top:36px">期中版本：Explore Taiwan（台灣好行旅遊 App）</h3>
+      <div class="grid g2">
+        <div class="card">
+          <p><b>痛點：</b>台灣好行是好產品，但官網要先選縣市、再選路線，對外國旅客很不友善。</p>
+          <p><b>解法：</b>改用景點特色分成 7 類（遊山、玩水、舊城老街、泡溫泉、熱門景點、花東、一日遊），流程是：想玩什麼 → 主題分類 → 選路線 → 選班次 → 儲存＋提醒。</p>
+          <p><b>技術：</b>SwiftUI＋SwiftData，App＋一個核心套件（ExploreTaiwanCore），48 個 Swift 檔、約 5,100 行、20 個單元測試。</p>
+        </div>
+        <div class="card">
+          <p><b>期中做過的迭代：</b></p>
+          <p>① 試用者說「操作不流暢」，所以把行程規劃改成先儲存、導航移到最後。</p>
+          <p>② 在實機開大字級測試，發現中英文截斷、版面超出螢幕，逐一修正。</p>
+          <div class="grid g2" style="gap:10px;margin-top:8px">
+            <div class="slot" style="min-height:120px"><b>修改前</b>大字級跑版截圖</div>
+            <div class="slot" style="min-height:120px"><b>修改後</b>大字級正常截圖</div>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:8px">素材在 <code>ExploreTwBus/TW bus images for report/</code></p>
+        </div>
+      </div>
+
+      <h3 id="feedback" style="margin-top:40px">老師的回饋，以及我怎麼回應</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:34%">老師回饋</th><th>我的改變</th><th style="width:28%">在 App 裡看得到的地方</th></tr>
+          <tr>
+            <td>行程太多樣，不如專注在某種特定的行程</td>
+            <td>從 7 大類、所有台灣好行路線，縮小到<b>只做水上活動</b>，精選 12 個體驗</td>
+            <td><code>SampleExperiences</code> 的 12 個體驗</td>
+          </tr>
+          <tr>
+            <td>沒有辦法讓使用者快速訂購，對提高利用率效果不好</td>
+            <td>新增<b>一頁預訂</b>：日期 → 時段 → 人數 → 付款 → QR 票券；探索時選的條件自動帶入</td>
+            <td><code>FeatureBooking</code>、<code>BookingPrefill</code></td>
+          </tr>
+          <tr>
+            <td>不執著於推動台灣好行，思考做一個專門推某種活動的 App</td>
+            <td>App 的單位從「巴士路線」改成「體驗」；標題寫「你會做什麼」，地名放最後</td>
+            <td><code>Experience</code> 模型、詳情頁的段落順序</td>
+          </tr>
+        </table>
+      </div>
+      <div class="vs" style="margin-top:24px">
+        <div class="card"><b>期中</b><br>路線為單位・7 類・查班次＋提醒・不做訂票</div>
+        <div class="arrow-big">→</div>
+        <div class="card"><b>期末</b><br>體驗為單位・只做水上・12 個精選・一頁訂好</div>
+      </div>
+      <div class="todo-box"><span class="todo">待補</span> 為什麼選「水上活動」而不是健行登山？一兩句你自己的理由（例如：照片吸引力、外國旅客需求、需要預約的比例高……）。</div>
+
+      <h3 id="naming" style="margin-top:40px">名稱也在迭代：Explore Taiwan → SeaTaiwan → Splash</h3>
+      <div class="flow">
+        <div class="step" style="padding:16px"><b>Explore Taiwan</b><span style="color:var(--muted)">期中・台灣好行巴士</span><br>名稱描述的是「遊台灣」，範圍很大</div>
+        <div class="to">→</div>
+        <div class="step" style="padding:16px"><b>SeaTaiwan</b><span style="color:var(--muted)">11 月・轉向水上體驗</span><br>點出「水」，但仍綁著地名</div>
+        <div class="to">→</div>
+        <div class="step" style="padding:16px;border-color:var(--teal);border-width:2px"><b>Splash</b><span style="color:var(--muted)">12 月・目前</span><br>一個字講出「玩水的那一刻」，和「體驗先、地名後」的原則一致</div>
+      </div>
+      <p style="margin-top:14px">改名和改功能一樣，是持續進行的工作。12 月 19 日已把 App 的顯示名稱、一般圖示與雪人節慶圖示都換成 Splash（commit <code>2236b20</code>）。較早的截圖與期中簡報裡會看到舊名。</p>
+      <div class="todo-box"><span class="todo">待補</span> 用你自己的話寫一句為什麼改成 Splash。上面「一個字講出玩水的那一刻」是我的推測。</div>
+
+      <h3 id="scope" style="margin-top:40px">新範圍：要做什麼、不做什麼</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="color:var(--teal)">要做</h3>
+          <p>✓ 照片為主的探索與情境篩選<br>
+          ✓ 3 題照片配對推薦<br>
+          ✓ 一頁預訂與 QR 票券<br>
+          ✓ 改期、取消、出發提醒<br>
+          ✓ 英中日韓四語<br>
+          ✓ Siri／Spotlight 找體驗</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--coral)">不做（以及原因）</h3>
+          <p>✗ <b>真實金流與後端：</b>超出一學期的範圍；服務都寫成 protocol，之後可以直接替換<br>
+          ✗ <b>大量活動目錄：</b>12 個講清楚，比 100 個講不清楚更能讓人下訂<br>
+          ✗ <b>水上以外的活動：</b>依老師建議聚焦<br>
+          ✗ <b>現場導航、訂房：</b>只給集合地點與住宿建議 <span class="todo">待補確認</span></p>
+        </div>
+      </div>
+
+      <h3 id="process" style="margin-top:40px">線框圖、原型與用戶回饋（期末版）</h3>
+      <div class="grid g3">
+        <div><div class="slot"><b>線框圖</b>手繪或數位線框</div></div>
+        <div><div class="slot"><b>原型</b>第一版可操作畫面</div></div>
+        <div><div class="slot"><b>用戶回饋</b>試用紀錄或照片</div></div>
+      </div>
+      <div class="todo-box"><span class="todo">待補</span> 期末版的試用回饋：幾個人試用、他們說了什麼、你因此改了什麼。如果沒有做試用，就在「限制」裡誠實寫出來，不要編造。</div>
+
+      <h3 id="timeline" style="margin-top:40px">工作時間軸</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">9 月中</div>研究台灣好行路線與官網，整理分類文件；用 AI 把手繪線框轉成示意圖</div>
+        <div class="tl-item"><div class="tl-date">9 月 – 10 月</div>Explore Taiwan 實作：主題分類、路線詳情、班次、儲存＋提醒、四語</div>
+        <div class="tl-item"><div class="tl-date">10 月 26 日</div>重構為 App＋核心套件、大字級修正、Git 初次 commit；期中報告</div>
+        <div class="tl-item pivot"><div class="tl-date">期中後</div>老師回饋：聚焦一種活動、要能快速訂購 → <b>決定轉向水上體驗</b></div>
+        <div class="tl-item"><div class="tl-date">11 月 10 日</div>水上體驗 App 第一版（當時叫 SeaTaiwan）：12 個模組、照片牆、配對、一頁預訂</div>
+        <div class="tl-item"><div class="tl-date">11 月 – 12 月 7 日</div>篩選與放寬建議、場次與名額、退款／天候政策、評價、Siri／Spotlight、節慶圖示 <span class="todo">待補：每項大約何時完成</span></div>
+        <div class="tl-item"><div class="tl-date">12 月 19 日</div>App 從 SeaTaiwan 改名為 Splash、換上新圖示；加入聖誕節慶主題；建立 Git 版本紀錄</div>
+        <div class="tl-item"><div class="tl-date">12 月 22 日</div>期末報告</div>
+      </div>
+    </section>
+
+    <!-- ================= 2 ================= -->
+    <section id="architecture">
+      <span class="eyebrow">02 · App 架構與所用技術</span>
+      <h2>12 個模組，由編譯器守住邊界</h2>
+      <p>期中版是「App＋一個核心套件」。期末版把程式拆成 12 個 Swift Package 模組，規則只有一條：<b>功能模組彼此不能 import</b>。它們完成工作後透過 closure 把控制權交回去，由 <code>AppFeature</code> 決定下一步去哪。這條規則寫在 <code>Package.swift</code> 的相依設定裡，違反就編譯不過。</p>
+
+      <h3 id="modules" style="margin-top:32px">模組分層</h3>
+      <div class="arch">
+        <div class="layer l-app">
+          <div class="layer-title">APP TARGET</div>
+          <div class="mods">
+            <div class="mod"><b>NextLevelEX</b><span>@main、Assets、Siri／Spotlight（App Intents）</span></div>
+          </div>
+        </div>
+        <div class="arrow">↓ 只連結 AppFeature</div>
+        <div class="layer l-app">
+          <div class="layer-title">組合根（COMPOSITION ROOT）</div>
+          <div class="mods"><div class="mod"><b>AppFeature</b><span>分頁、導覽、把各功能接在一起</span></div></div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="layer l-feat">
+          <div class="layer-title">功能模組：彼此不互相 import</div>
+          <div class="mods">
+            <div class="mod"><b>FeatureDiscover</b><span>照片牆、篩選</span></div>
+            <div class="mod"><b>FeatureVibeMatch</b><span>照片配對</span></div>
+            <div class="mod"><b>FeatureExperience</b><span>體驗詳情</span></div>
+            <div class="mod"><b>FeatureBooking</b><span>一頁預訂、票券</span></div>
+            <div class="mod"><b>FeatureTrips</b><span>行程、改期、取消</span></div>
+            <div class="mod"><b>FeatureProfile</b><span>語言、出發城市</span></div>
+          </div>
+        </div>
+        <div class="arrow">↓ 每個功能只依賴 AppEnvironment、DesignSystem、AppStrings、CoreModels</div>
+        <div class="layer l-shared">
+          <div class="layer-title">共用層</div>
+          <div class="mods">
+            <div class="mod"><b>AppEnvironment</b><span>AppServices、各個 Store、AppRouter</span></div>
+            <div class="mod"><b>DesignSystem</b><span>顏色（含節慶配色）、字體、照片、按鈕、QR Code、飄雪</span></div>
+            <div class="mod"><b>AppStrings</b><span>四語文字</span></div>
+          </div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="layer l-core">
+          <div class="layer-title">基礎層（不含 SwiftUI）</div>
+          <div class="mods">
+            <div class="mod"><b>DataServices</b><span>服務 protocol＋示範實作＋12 個範例體驗</span></div>
+            <div class="mod"><b>CoreModels</b><span>Experience、Booking、Slot、篩選、配對、預訂規則</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="dataflow" style="margin-top:40px">資料怎麼流動</h3>
+      <p>所有外部依賴（體驗資料、名額、付款、儲存、通知）都是 protocol，集中在 <code>AppServices</code>。畫面不直接碰服務，而是讀取 <code>@Observable</code> 的 Store，Store 由 <code>AppRootView</code> 建立並放進 SwiftUI Environment。</p>
+      <div class="flow" style="margin-top:16px">
+        <div class="step"><b>AppServices</b>5 個 protocol：體驗、名額、付款、預訂儲存、提醒</div>
+        <div class="to">→</div>
+        <div class="step"><b>Store（@MainActor）</b>BookingStore・FilterStore・AvailabilityStore・AppRouter</div>
+        <div class="to">→</div>
+        <div class="step"><b>Environment</b>AppRootView 注入到每個分頁與 sheet</div>
+        <div class="to">→</div>
+        <div class="step"><b>View</b>讀取狀態、呼叫 Store 的方法</div>
+      </div>
+
+      <h4 style="margin-top:28px">例子：一筆預訂從頭到尾</h4>
+      <div class="flow">
+        <div class="step"><b>探索</b>篩選條件存在 FilterStore（UserDefaults JSON）</div>
+        <div class="to">→</div>
+        <div class="step"><b>詳情</b>條件轉成 BookingPrefill，原封不動往下傳</div>
+        <div class="to">→</div>
+        <div class="step"><b>預訂</b>PaymentService.pay（示範）</div>
+        <div class="to">→</div>
+        <div class="step"><b>BookingStore.add</b>存到裝置檔案＋排定本機通知</div>
+        <div class="to">→</div>
+        <div class="step"><b>我的行程</b>自動切換分頁、顯示 QR 票券</div>
+      </div>
+      <p style="margin-top:16px;font-size:.95rem"><b>Siri／Spotlight 怎麼開啟畫面？</b>App 外部的程式把要開的體驗放進 <code>AppRouter.pendingExperience</code>，<code>AppRootView</code> 觀察到變化後切到探索分頁並推入詳情頁，連 App 還沒啟動時送出的請求也能處理。</p>
+
+      <h3 id="tech" style="margin-top:40px">技術選擇與原因</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:26%">技術</th><th>為什麼這樣選</th></tr>
+          <tr><td>SwiftUI＋Observation（<code>@Observable</code>）</td><td>狀態改變時只重繪用到它的畫面；搭配 Environment 傳遞，不必一層層傳參數</td></tr>
+          <tr><td>Swift Package 多模組</td><td>用編譯器強制分層；每個模組小，修改範圍清楚，交給 AI 時也容易限制它能碰的檔案</td></tr>
+          <tr><td>Swift 6 嚴格並行檢查</td><td>資料競爭在編譯時就抓出來；Store 都標成 <code>@MainActor</code>，服務都是 <code>Sendable</code></td></tr>
+          <tr><td>服務 protocol＋示範實作</td><td>沒有真實後端也能完整展示；<code>.live</code> 和 <code>.preview</code> 兩組設定，測試與預覽不寫入磁碟、不發通知</td></tr>
+          <tr><td>預訂存成 JSON 檔、篩選存在 UserDefaults</td><td>資料量小、結構單純 <span class="todo">待補：為什麼不沿用期中的 SwiftData</span></td></tr>
+          <tr><td>App Intents</td><td>Siri、捷徑、Spotlight 共用同一套 Intent 與 Entity</td></tr>
+          <tr><td>固定使用 Asia/Taipei 時區</td><td>「明天」「場次時間」以台灣時間計算，旅客手機設定在其他時區也不會算錯</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 3 ================= -->
+    <section id="ui">
+      <span class="eyebrow">03 · UI 結構</span>
+      <h2>四個分頁，預訂用 sheet 疊在上面</h2>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="tree"><span class="c">AppRootView</span>  <span class="t">// 組合根</span>
+└─ TabView
+   ├─ <span class="c">探索</span>  NavigationStack
+   │   └─ DiscoverView → ExperienceDetailView
+   ├─ <span class="c">配對</span>  NavigationStack
+   │   └─ VibeMatchView → ExperienceDetailView
+   ├─ <span class="c">行程</span>  NavigationStack
+   │   └─ TripsView → TripDetailView → RescheduleView
+   └─ <span class="c">個人</span>  ProfileView
+└─ .sheet  <span class="c">BookingView</span>  <span class="t">// 任何詳情頁都能開</span>
+     └─ 完成 → 關閉 sheet、切到「行程」</div>
+        <div>
+          <p><b>為什麼預訂用 sheet？</b>預訂可以從探索或配對兩條路進來，做成 sheet 就只需要一份；完成後由組合根統一處理：關掉 sheet、清空行程頁的導覽堆疊、切換到「行程」分頁。</p>
+          <p><b>View 的組成：</b>大畫面拆成小元件，例如探索頁的篩選表單由 <code>DateSection</code>、<code>PeopleSection</code>、<code>BudgetSection</code>、<code>WaterSection</code> 等組成；共用元件（照片、按鈕、QR Code）都在 <code>DesignSystem</code>。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px">狀態如何影響顯示</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:30%">狀態</th><th>畫面上的變化</th></tr>
+          <tr><td>名額資料還在載入</td><td>卡片先顯示照片，場次列在資料到了之後才出現；換篩選條件會取消前一次的載入</td></tr>
+          <tr><td>篩選後沒有結果</td><td>顯示空狀態，並建議移除哪一個條件可以找回最多結果（<code>FilterRelaxation</code>）</td></tr>
+          <tr><td>場次額滿</td><td>顯示「已額滿」、變淡且無法點選；預訂頁會自動選第一個還有名額的場次</td></tr>
+          <tr><td>切換語言</td><td>所有文字立即更新，中文另外換成中文版主視覺照片</td></tr>
+          <tr><td>切換出發城市</td><td>交通時間與相關篩選跟著改變</td></tr>
+          <tr><td>預訂狀態（即將出發／已結束／已取消）</td><td>「我的行程」分成兩區排序；取消的票券不再發提醒</td></tr>
+          <tr><td>示範資料</td><td>畫面顯示「Sample data」標示</td></tr>
+          <tr><td>節慶期間（12/1–1/6）</td><td>配色換成午夜藍與冬青紅、背景飄雪、標題旁加雪花，App 圖示自動換成雪人版；開啟「減少動態效果」時雪停住。季節過後第一次開啟 App 就換回平常的樣子</td></tr>
+          <tr><td>過了午夜回到 App</td><td>探索頁重新計算「明天」與季節，避免顯示過期的日期選項</td></tr>
+        </table>
+      </div>
+      <div class="phones" style="margin-top:24px">
+        <figure><img class="shot" src="images/web/06-empty.jpg" alt="空狀態：建議移除 Thrill 條件" loading="lazy"><figcaption>空狀態：放寬條件建議</figcaption></figure>
+        <figure><div class="slot phone"><b>額滿場次</b><span class="todo">待補</span></div><figcaption>額滿場次</figcaption></figure>
+        <figure><img class="shot" src="images/web/08-cancelled.jpg" alt="已取消的行程，QR 票券已移除" loading="lazy"><figcaption>已取消：標示 Cancelled，票券移除</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= 4 ================= -->
+    <section id="agent">
+      <span class="eyebrow">04 · Agent 協作與驗證</span>
+      <h2>AI 負責寫，我負責定規格、控範圍、驗收</h2>
+
+      <h3 id="agent-method" style="margin-top:28px">工作方法</h3>
+      <div class="grid g3">
+        <div class="card"><span class="icon">🧭</span><h3>給背景</h3><p>先讓 AI 讀 README 與模組規則（功能模組不互相 import、地名放最後、示範資料要標示），再交代任務。</p></div>
+        <div class="card"><span class="icon">✂️</span><h3>拆任務、寫規格</h3><p>大功能分階段交付，每一段說清楚：要改哪些檔案、不能動哪些、怎樣算完成。</p></div>
+        <div class="card"><span class="icon">🔍</span><h3>審查與驗證</h3><p>看 diff、跑測試、在實機上操作；不符合就退回並說明原因。</p></div>
+      </div>
+      <div class="todo-box"><span class="todo">待補</span> 這三張卡片是依程式碼推測的寫法，請改成你實際的做法。程式註解裡有「Stage 3 Part E」這類字樣，看起來你是分階段交付給 AI 的，可以拿來當例子。</div>
+
+      <h3 id="agent-evidence" style="margin-top:36px">證據</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h3>期中：每次 AI 修改前先備份</h3>
+          <p>10 月 26 日讓 AI 做的每一項修改，都先把要改的檔案備份到獨立資料夾，出問題可以只還原那一項：</p>
+          <div class="chips">
+            <span class="chip">backup_modular</span><span class="chip">backup_navigation</span><span class="chip">backup_onboarding</span><span class="chip">backup_dynamictype2</span><span class="chip">backup_categorytile</span><span class="chip">backup_officialurl</span><span class="chip">backup_daypassbanner</span><span class="chip">backup_warnings</span><span class="chip">backup_appicon</span>
+          </div>
+          <div class="slot" style="margin-top:14px;min-height:120px"><b>截圖</b>備份資料夾列表</div>
+        </div>
+        <div class="card">
+          <h3>期中：審查 AI 產出的畫面</h3>
+          <p>AI 寫的畫面在預設字級看起來沒問題，但我在實機開大字級後發現中英文截斷、版面超出螢幕，要求逐一修正並重新驗證。</p>
+          <div class="slot" style="min-height:120px"><b>截圖</b>修改前後對照</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:28px">期末：實際交辦的案例 <span class="todo">待補 2–3 個</span></h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>交給 AI 的任務（規格）</th><th>AI 的產出</th><th>我發現的問題</th><th>怎麼修正／驗證</th></tr>
+          <tr><td><span class="todo">待補</span> 例：找不到結果時建議放寬哪個條件，只能改 CoreModels＋FeatureDiscover</td><td><span class="todo">待補</span></td><td><span class="todo">待補</span></td><td><span class="todo">待補</span> 例：<code>FilterRelaxationTests</code> 6 個測試</td></tr>
+          <tr><td><span class="todo">待補</span></td><td><span class="todo">待補</span></td><td><span class="todo">待補</span></td><td><span class="todo">待補</span></td></tr>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="slot"><b>截圖</b>交給 Agent 的規格／對話</div>
+        <div class="slot"><b>截圖</b>GitHub commit 或 PR 紀錄</div>
+      </div>
+
+      <h3 id="tests" style="margin-top:36px">測試</h3>
+      <p>期中有 20 個單元測試；期末擴充到 <b>117 個測試函式</b>，分布在 4 個測試 target，集中在最容易出錯的規則與狀態邏輯：</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:30%">測試 target</th><th>測什麼</th><th style="width:12%">數量</th></tr>
+          <tr><td><code>CoreModelsTests</code></td><td>篩選條件與套用、排序、篩選選項、放寬建議、預訂預填、退款與政策摘要、場次摘要、節慶圖示日期</td><td>93</td></tr>
+          <tr><td><code>AppEnvironmentTests</code></td><td>FilterStore 存取與還原、AvailabilityStore 載入</td><td>13</td></tr>
+          <tr><td><code>DataServicesTests</code></td><td>示範資料完整性、示範服務</td><td>8</td></tr>
+          <tr><td><code>AppStringsTests</code></td><td>四語文字齊全</td><td>3</td></tr>
+        </table>
+      </div>
+      <div class="slot wide" style="margin-top:16px;max-width:640px"><b>截圖</b>Xcode 測試全數通過（⌘U）</div>
+      <div class="todo-box"><span class="todo">待補</span> 數量是我從原始碼數出來的，還沒實際執行。請跑一次 ⌘U 截圖，確認全部通過。另外，畫面層（預訂流程）目前沒有 UI 測試，可以用手動測試清單補上。</div>
+    </section>
+
+    <!-- ================= 5 ================= -->
+    <section id="reflection">
+      <span class="eyebrow">05 · 成果與反思</span>
+      <h2>做到了什麼，放棄了什麼</h2>
+
+      <h3 style="margin-top:24px">完成的成果</h3>
+      <div class="grid g3">
+        <div class="card"><h3>產品</h3><p>可在 iPhone 上完整操作：探索 → 配對 → 詳情 → 一頁預訂 → 票券 → 改期／取消／提醒，四種語言，Siri 與 Spotlight。</p></div>
+        <div class="card"><h3>工程</h3><p>12 個模組的分層架構、Swift 6 嚴格並行、所有外部依賴可替換、117 個測試函式。</p></div>
+        <div class="card"><h3>回應回饋</h3><p>老師的三點建議都直接反映在範圍、預訂流程與產品定位上。</p></div>
+      </div>
+
+      <h3 style="margin-top:36px">遇到的問題</h3>
+      <div class="todo-box"><span class="todo">待補</span> 寫 2–3 個你實際卡關的地方。例如：Swift 6 並行錯誤、時區造成「明天」算錯、篩選條件存檔後過期、轉向時要捨棄期中的成果……</div>
+
+      <h3 id="decisions" style="margin-top:36px">重要取捨</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:22%">決定</th><th>原因</th><th style="width:30%">代價</th></tr>
+          <tr><td>從巴士路線轉為水上體驗</td><td>依老師回饋聚焦一種活動，才能把每個體驗講清楚、做出預訂</td><td>期中的路線資料、班次邏輯幾乎都要放棄</td></tr>
+          <tr><td>照片優先、地名最後</td><td>延續期中發現的痛點：旅客看不懂地名</td><td>非常依賴照片品質；目前部分照片是 AI 概念圖</td></tr>
+          <tr><td>一頁完成預訂</td><td>回應「無法快速訂購」；少一個頁面就少一個流失點</td><td>BookingView 是最大的畫面檔案（338 行），資訊密度高</td></tr>
+          <tr><td>12 個模組、功能互不 import</td><td>邊界由編譯器保證；修改範圍小，AI 不容易改到不相關的地方</td><td>樣板程式較多；跨功能導覽都要經過 AppFeature</td></tr>
+          <tr><td>服務 protocol＋示範資料</td><td>一學期內做不了真實後端，但流程要能完整展示</td><td>價格、名額、業者、評價都是假的，無法驗證真實市場</td></tr>
+          <tr><td>不能當天預訂、最多 90 天內</td><td><span class="todo">待補理由</span></td><td>想臨時出發的旅客訂不到</td></tr>
+          <tr><td>節慶圖示：從「先詢問」改成「自動切換、可在個人頁關閉」</td><td>原本每季先跳一次詢問視窗；改版後預設開啟，少一個打斷使用者的步驟 <span class="todo">待補：你改的原因</span></td><td>iOS 換圖示時仍會跳出系統通知，使用者沒被問過就會看到；不想要的人得自己去個人頁關掉</td></tr>
+          <tr><td>節慶主題自動套用，日期與圖示共用</td><td>畫面配色不會觸發系統提示，可以直接換；主題直接沿用 <code>SeasonalIcon</code> 的日期，圖示與畫面不會一個換了一個沒換</td><td>季節只在開 App 時判斷一次，跨過 1/6 要重開才換回；DesignSystem 因此多依賴 CoreModels</td></tr>
+        </table>
+      </div>
+
+      <h3 id="limits" style="margin-top:36px">已知限制與下一步</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="color:var(--coral)">已知限制</h3>
+          <p>• 價格、場次、名額、業者、評價都是示範資料<br>
+          • 付款為示範流程，沒有串接金流<br>
+          • 部分情境照片是 AI 生成，不是實地照片<br>
+          • 期末版的真實使用者試用 <span class="todo">待補：人數或「尚未進行」</span><br>
+          • 預訂流程沒有 UI 自動化測試<br>
+          • 「額滿場次」的截圖還沒拍到（示範資料剛好沒有額滿的場次）
+          • Git 到 12 月 19 日才建立（目前 2 個 commit），之前的開發過程沒有 commit 紀錄</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--teal)">下一步</h3>
+          <p>• 找外國旅客實際試用，記錄回饋<br>
+          • 換成實地拍攝或業者授權的照片<br>
+          • 洽談 1–2 家真實業者，替換示範資料<br>
+          • 實作真實的 <code>PaymentService</code>、<code>AvailabilityService</code><br>
+          • 為預訂流程加上 UI 測試<br>
+          • 之後每次修改都用 commit 記錄</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+
+<footer>
+  <div class="wrap">
+    <p>Splash · 期末專題作品。App 內價格、場次、名額、業者與評價皆為示範資料，付款流程不會產生任何扣款。部分情境照片為 AI 生成的概念圖。<span class="todo">待補：確認哪些照片是 AI 生成</span></p>
+    <p><a href="#top">↑ 回到頂端</a> · <a href="https://github.com/chriscl51/Splash-TW">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="splash.js"></script>
+<script>
+function copyText(btn) {
+  const text = btn.parentElement.querySelector('[data-copy]').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已複製';
+    setTimeout(() => (btn.textContent = '複製'), 1500);
+  });
+}
+// 導覽列：標出目前所在的區塊
+(() => {
+  const links = [...document.querySelectorAll('.nav a.link')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.remove('active'));
+      const a = map.get(e.target.id);
+      if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
