@@ -13,16 +13,19 @@ public final class AvailabilityStore {
     public nonisolated static let windowDays = 14
 
     /// Everything a refresh depends on. Use it as the `task(id:)` key so a new
-    /// filter cancels the previous load.
+    /// filter cancels the previous load. `now` is left out of equality, so the
+    /// clock alone never restarts a load.
     public struct Request: Hashable, Sendable {
         public let experiences: [Experience]
-        /// Start of today in Asia/Taipei; slots are loaded from the day after.
+        /// Start of today in Asia/Taipei; slots load from today (hot springs) or tomorrow.
         public let startDay: Date
         /// Covers the 14-day window and any chosen date further out.
         public let windowDays: Int
         public let days: [Date]?
         public let partySize: Int?
         public let timesOfDay: Set<TimeOfDay>
+        /// Today's departures that start too soon are skipped (hot springs can be booked same day).
+        public let now: Date
 
         public init(experiences: [Experience], filter: ExperienceFilter, now: Date) {
             let calendar = TaipeiTime.calendar
@@ -36,6 +39,22 @@ public final class AvailabilityStore {
             self.days = days
             self.partySize = filter.partySize
             self.timesOfDay = filter.timesOfDay
+            self.now = now
+        }
+
+        public static func == (lhs: Request, rhs: Request) -> Bool {
+            lhs.experiences == rhs.experiences && lhs.startDay == rhs.startDay
+                && lhs.windowDays == rhs.windowDays && lhs.days == rhs.days
+                && lhs.partySize == rhs.partySize && lhs.timesOfDay == rhs.timesOfDay
+        }
+
+        public func hash(into hasher: inout Hasher) {
+            hasher.combine(experiences)
+            hasher.combine(startDay)
+            hasher.combine(windowDays)
+            hasher.combine(days)
+            hasher.combine(partySize)
+            hasher.combine(timesOfDay)
         }
     }
 
@@ -105,7 +124,7 @@ public final class AvailabilityStore {
                 continue
             }
             let slot = SlotSummary.nextAvailable(
-                in: entry.slots,
+                in: entry.slots.filter { BookingRules.isStillBookable($0, now: request.now) },
                 partySize: request.partySize,
                 days: request.days,
                 timesOfDay: request.timesOfDay

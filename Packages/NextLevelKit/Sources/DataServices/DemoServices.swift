@@ -36,7 +36,8 @@ public struct MockAvailabilityService: AvailabilityService {
         let today = calendar.startOfDay(for: start)
         var result: [Slot] = []
 
-        for offset in 1...max(days, 1) {
+        // Hot springs start today (offset 0); everything else tomorrow.
+        for offset in BookingRules.minimumDaysAhead(for: experience)...max(days, 1) {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
             let month = calendar.component(.month, from: day)
             guard experience.isInSeason(month: month) else { continue }
@@ -46,15 +47,16 @@ public struct MockAvailabilityService: AvailabilityService {
                 let capacity = 8 + Int(seed % 5) * 2
                 // Roughly one departure in seven is sold out.
                 let remaining = seed % 7 == 0 ? 0 : 1 + Int((seed / 7) % UInt64(capacity))
-                result.append(
-                    Slot(
-                        experienceID: experience.id,
-                        day: day,
-                        startTime: time,
-                        capacity: capacity,
-                        remaining: remaining
-                    )
+                let slot = Slot(
+                    experienceID: experience.id,
+                    day: day,
+                    startTime: time,
+                    capacity: capacity,
+                    remaining: remaining
                 )
+                // Today's departures that start too soon (or already left) are not offered.
+                if offset == 0 && !BookingRules.isStillBookable(slot, now: start) { continue }
+                result.append(slot)
             }
         }
         return result

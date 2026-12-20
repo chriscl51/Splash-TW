@@ -135,7 +135,7 @@ struct ExperienceFilterTests {
             vibe: .chill, length: .halfDay, waterType: .sea,
             swimAbility: .cannotSwim, travelLimit: .oneHour, date: .tomorrow,
             budget: .upTo1000, guestAge: .under3, partySize: 2,
-            timesOfDay: [.morning, .evening], sort: .priceLowToHigh
+            timesOfDay: [.morning, .evening], confirmedDeparturesOnly: true, sort: .priceLowToHigh
         )
         #expect(everything.activeCount == FilterCriterion.allCases.count)
         #expect(ExperienceFilter(sort: .nearestFirst).activeCount == 0)

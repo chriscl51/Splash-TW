@@ -118,4 +118,67 @@ final class DataServicesTests: XCTestCase {
         let loaded = try await store.load()
         XCTAssertEqual(loaded, [booking])
     }
+
+    // MARK: SwiftData persistence
+
+    private func sampleBooking(_ code: String, status: BookingStatus = .confirmed) -> Booking {
+        let text = LocalizedText(en: "a", zh: "a", ja: "a", ko: "a")
+        return Booking(
+            experienceID: "x", title: text, heroImage: "h", day: Date(timeIntervalSince1970: 1_800_000_000),
+            startTime: "09:00", guests: 2, totalPrice: 2000, meetingPoint: text, bring: [],
+            status: status, ticketCode: code, paymentReference: "DEMO", isDemo: true
+        )
+    }
+
+    func testSwiftDataPersistenceKeepsOrderAndUpdates() async throws {
+        let store = SwiftDataBookingPersistence(inMemory: true)
+        let first = sampleBooking("NLX-AAAAAA")
+        let second = sampleBooking("NLX-BBBBBB")
+        try await store.save([first, second])
+        let loaded = try await store.load()
+        XCTAssertEqual(loaded, [first, second])
+
+        // Cancelling one and removing the other is what gets saved next time.
+        var cancelled = first
+        cancelled.status = .cancelled
+        try await store.save([cancelled])
+        let reloaded = try await store.load()
+        XCTAssertEqual(reloaded, [cancelled])
+    }
+
+    func testSwiftDataImportsJSONBookingsOnce() async throws {
+        let old = sampleBooking("NLX-OLDOLD")
+        let legacy = InMemoryBookingPersistence(bookings: [old])
+        let store = SwiftDataBookingPersistence(inMemory: true, legacy: legacy)
+        let imported = try await store.load()
+        XCTAssertEqual(imported, [old])
+
+        // After the import, SwiftData is the source: clearing it stays cleared.
+        try await store.save([])
+        let afterClear = try await store.load()
+        XCTAssertEqual(afterClear, [])
+    }
+
+    // MARK: Same-day hot springs
+
+    func testHotSpringsOfferTodayButNotDeparturesStartingWithinTheHour() {
+        // 09:30 in Taipei: today's 10:00 is too soon, 14:00 and 18:00 are still offered.
+        let now = TaipeiTime.calendar.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 9, minute: 30))!
+        let today = TaipeiTime.calendar.startOfDay(for: now)
+        let jiaoxi = experience("jiaoxi-hotspring")
+        XCTAssertEqual(jiaoxi.waterType, .hotSpring)
+        let todays = MockAvailabilityService.makeSlots(for: jiaoxi, from: now, days: 3).filter { $0.day == today }
+        XCTAssertEqual(todays.map(\.startTime), ["14:00", "18:00"])
+    }
+
+    func testOtherExperiencesStillStartTomorrow() {
+        let now = TaipeiTime.calendar.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 6))!
+        let today = TaipeiTime.calendar.startOfDay(for: now)
+        let others = SampleExperiences.all.filter { $0.waterType != .hotSpring }
+        XCTAssertFalse(others.isEmpty)
+        for experience in others {
+            let slots = MockAvailabilityService.makeSlots(for: experience, from: now, days: 3)
+            XCTAssertFalse(slots.contains { $0.day <= today }, experience.id)
+        }
+    }
 }

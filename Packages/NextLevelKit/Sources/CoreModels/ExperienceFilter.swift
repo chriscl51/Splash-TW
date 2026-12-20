@@ -130,3 +130,27 @@ public struct ExperienceFilter: Equatable, Codable, Sendable {
         value.map { min(max($0, partySizeRange.lowerBound), partySizeRange.upperBound) }
     }
 }
+
+// MARK: Decoding
+
+extension ExperienceFilter {
+    /// Filters saved before "confirmed departures only" existed have no such key.
+    /// Decode it as `false` instead of failing, so a saved filter isn't silently reset.
+    /// Values are assigned directly (no clamping), same as the synthesized decoder;
+    /// `normalized(now:)` clamps them afterwards.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        vibe = try c.decodeIfPresent(Vibe.self, forKey: .vibe)
+        length = try c.decodeIfPresent(TripLength.self, forKey: .length)
+        waterType = try c.decodeIfPresent(WaterType.self, forKey: .waterType)
+        swimAbility = try c.decode(SwimAbility.self, forKey: .swimAbility)
+        travelLimit = try c.decodeIfPresent(TravelLimit.self, forKey: .travelLimit)
+        date = try c.decodeIfPresent(DateChoice.self, forKey: .date)
+        budget = try c.decodeIfPresent(BudgetLimit.self, forKey: .budget)
+        guestAge = try c.decodeIfPresent(GuestAgeGroup.self, forKey: .guestAge)
+        partySize = try c.decodeIfPresent(Int.self, forKey: .partySize)
+        timesOfDay = try c.decode(Set<TimeOfDay>.self, forKey: .timesOfDay)
+        confirmedDeparturesOnly = try c.decodeIfPresent(Bool.self, forKey: .confirmedDeparturesOnly) ?? false
+        sort = try c.decode(ExperienceSort.self, forKey: .sort)
+    }
+}

@@ -26,12 +26,12 @@ public struct AppServices: Sendable {
     }
 
     /// What the app runs with today: sample catalogue, mock seats, demo payment,
-    /// bookings saved on the device, real local notifications.
+    /// bookings saved on the device with SwiftData, real local notifications.
     public static let live = AppServices(
         experiences: SampleExperienceRepository(),
         availability: MockAvailabilityService(),
         payment: DemoPaymentService(),
-        bookingPersistence: FileBookingPersistence(),
+        bookingPersistence: SwiftDataBookingPersistence(legacy: FileBookingPersistence()),
         reminders: LocalNotificationReminderScheduler()
     )
 

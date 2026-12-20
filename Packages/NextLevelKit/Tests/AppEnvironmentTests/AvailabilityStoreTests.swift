@@ -77,4 +77,14 @@ struct AvailabilityStoreTests {
         let near = AvailabilityStore.Request(experiences: [], filter: ExperienceFilter(date: .tomorrow), now: now)
         #expect(near.windowDays == AvailabilityStore.windowDays)
     }
+
+    @Test func skipsTodaysDeparturesThatStartTooSoon() async {
+        // now is 10:00: a 10:30 departure today is within the hour, 15:00 is fine.
+        let tooSoon = Slot(experienceID: "a", day: day(0), startTime: "10:30", capacity: 10, remaining: 5)
+        let later = Slot(experienceID: "a", day: day(0), startTime: "15:00", capacity: 10, remaining: 5)
+        let store = AvailabilityStore(service: StubAvailability(["a": [tooSoon, later]]))
+
+        await store.refresh(.init(experiences: [experience("a")], filter: ExperienceFilter(), now: now))
+        #expect(store.nextSlot(for: "a") == later)
+    }
 }
