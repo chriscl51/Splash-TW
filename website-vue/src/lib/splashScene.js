@@ -17,7 +17,12 @@ const LETTERS = [
   { name: 'letter-s2', x: 0.659, y: 0.073, w: 0.151, h: 0.188 },
   { name: 'letter-h', x: 0.812, y: 0.003, w: 0.191, h: 0.260 },
 ]
-const LOGO_IMAGES = ['logo-drop', ...LETTERS.map((l) => l.name)]
+const LOGO_IMAGES = ['logo-drop', 'logo-drop-holiday', ...LETTERS.map((l) => l.name)]
+// Holiday season (snow scene) ends on the snowman drop from the holiday app icon.
+const DROP = {
+  snow: { name: 'logo-drop-holiday', aspect: 567 / 906 },
+  dive: { name: 'logo-drop', aspect: 399 / 591 },
+}
 
 const SCENES = {
   snow: {
@@ -94,7 +99,7 @@ export function createSplashScene({ stage, canvas, replay, scene = currentSeason
     G.wordBottom = G.waveTop + G.waveH * 0.22
     G.wordTop = G.wordBottom - G.wordH
     G.dropH = H * 0.33
-    G.dropW = G.dropH * (399 / 591)
+    G.dropW = G.dropH * (DROP[scene] || DROP.dive).aspect
     G.dropCx = W * 0.5
     G.dropCy = G.wordTop - H * 0.025 - G.dropH / 2
     G.iconCx = G.dropCx; G.iconCy = G.dropCy; G.iconSize = G.dropH
@@ -140,7 +145,7 @@ export function createSplashScene({ stage, canvas, replay, scene = currentSeason
     // 水滴：彈出來
     const k = clamp(since / 0.45)
     const sc = lerp(0.25, 1, backOut(k))
-    drawImageAt('logo-drop', G.dropCx, G.dropCy, G.dropW * sc, G.dropH * sc, 0, clamp(since / 0.12))
+    drawImageAt((DROP[scene] || DROP.dive).name, G.dropCx, G.dropCy, G.dropW * sc, G.dropH * sc, 0, clamp(since / 0.12))
     // 字母：從水滴底下飛出來，落到自己的位置
     LETTERS.forEach((L, i) => {
       const lk = clamp((t - (tEntry + LOGO.letters + i * LOGO.gap)) / LOGO.fly)

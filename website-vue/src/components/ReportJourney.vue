@@ -27,6 +27,11 @@ import { feedbackRows, names, scopeDo, scopeDont, timeline } from '../data/conte
       </div>
     </div>
 
+    <figure class="draft">
+      <img :src="'images/midterm/early-draft.jpg'" alt="手繪紙本草稿：Explore Taiwan 首頁有 Nature、Culture、Plan my trip；票券頁有高鐵、台鐵通行證與台灣好行路線；台鐵與高鐵路線地圖；台灣好行分類（Old Town、Sea、Hiking）" loading="lazy">
+      <figcaption><b>最早的草稿（手繪）：</b>一開始想同時涵蓋高鐵、台鐵通行證和台灣好行，畫了首頁分類、票券選擇、路線地圖與台灣好行主題分類；期中版收斂到只做台灣好行。</figcaption>
+    </figure>
+
     <h3 id="feedback" style="margin-top:40px">老師的回饋，以及我怎麼回應</h3>
     <div class="table-wrap">
       <table>
@@ -81,4 +86,7 @@ import { feedbackRows, names, scopeDo, scopeDont, timeline } from '../data/conte
 
 <style scoped>
 .step.current { border-color: var(--teal); border-width: 2px; }
+.draft { margin: 24px 0 0; }
+.draft img { width: 100%; max-width: 820px; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); display: block; }
+.draft figcaption { font-size: .92rem; color: var(--muted, #667); margin-top: 8px; max-width: 820px; }
 </style>
