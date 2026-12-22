@@ -42,6 +42,7 @@ code { background: #EDE6D8; padding: .1em .35em; border-radius: 6px; font-size: 
   color: #CFE3F2; text-decoration: none; padding: 6px 10px; border-radius: 999px;
   white-space: nowrap; font-size: .92rem;
 }
+.nav a.link.gh { margin-left: auto; }
 .nav a.link:hover { background: rgba(255,255,255,.12); color: #fff; }
 .nav a.switch {
   margin-left: auto; background: var(--teal); color: #fff; text-decoration: none;
@@ -186,7 +187,8 @@ footer a { color: #CFE3F2; }
 .g6 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 
 /* ---------- App 截圖 ---------- */
-img.shot { width: 100%; border-radius: 28px; box-shadow: 0 10px 30px rgba(6,43,74,.18); background: var(--deep); }
+img.shot, video.shot { width: 100%; border-radius: 28px; box-shadow: 0 10px 30px rgba(6,43,74,.18); background: var(--deep); }
+video.shot { display: block; aspect-ratio: 600 / 1300; object-fit: cover; }
 .hero img.shot { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
 .phones figure a img.shot { transition: transform .2s; }
 .phones figure a:hover img.shot { transform: translateY(-3px); }

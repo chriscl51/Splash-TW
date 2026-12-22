@@ -25,6 +25,7 @@ onBeforeUnmount(() => io?.disconnect())
       <span class="nav-sep"></span>
       <span class="nav-label">報告</span>
       <a v-for="l in navReport" :key="l.href" class="link" :class="{ active: active === l.href }" :href="l.href">{{ l.label }}</a>
+      <a class="link gh" href="https://github.com/chriscl51/Splash-TW" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </nav>
 </template>

@@ -31,6 +31,7 @@ onBeforeUnmount(() => scene?.destroy())
         <div class="btns">
           <a class="btn primary" href="#features">看看怎麼用</a>
           <a class="btn ghost" href="#report">學期工作報告</a>
+          <a class="btn ghost" href="https://github.com/chriscl51/Splash-TW" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
         </div>
       </div>
       <div ref="stage" class="splash-stage" role="img" aria-label="Splash 的 logo 浮在海上的動畫">

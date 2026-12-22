@@ -41,7 +41,7 @@ export const coreShots = [
 ]
 export const moreShots = [
   { src: 'images/web/06-empty.jpg', title: '找不到結果', alt: '找不到結果時建議移除 Thrill 條件', caption: '找不到結果：建議放寬哪個條件' },
-  { src: null, title: 'Siri', hint: '找水上體驗', caption: 'Siri' },
+  { video: 'videos/siri.mp4', poster: 'videos/siri-poster.jpg', title: 'Siri', alt: 'iPhone 上對 Siri 說「找水上體驗」、選溫泉，再用 Siri 開啟 Splash', caption: 'Siri：找體驗、選溫泉、開啟 App' },
   { src: 'images/web/09-japanese.jpg', title: '多語言', alt: '日文介面的體驗詳情頁', caption: '日本語介面' },
 ]
 
@@ -69,7 +69,7 @@ export const facts = [
   ['類別', '旅遊'],
   ['目前狀態', '課程期末專題，示範版（示範資料、示範付款）'],
   ['開發者', '張廖婉菁（學號 D1499138）'],
-  ['原始碼', '<a href="https://github.com/chriscl51/Splash-TW">github.com/chriscl51/Splash-TW</a>'],
+  ['原始碼', '<a href="https://github.com/chriscl51/Splash-TW" target="_blank" rel="noopener">github.com/chriscl51/Splash-TW</a>'],
 ]
 
 // 原尺寸 PNG 放在 public/images/press/，給 Press Kit 下載
@@ -236,7 +236,7 @@ export const limits = [
   '期末版還沒有做真實使用者試用',
   '問題假設（旅客看不懂地名、比較很麻煩）沒有經過訪談驗證：找不到可以訪談的旅客',
   '預訂流程沒有 UI 自動化測試',
-  'Siri：App 有 3 個 App Intent（找體驗、打開體驗、下一趟行程），但沒有註冊 App Shortcuts；12 月 20 日在模擬器的「捷徑」App 裡找不到 Splash 的動作，尚未在實機上驗證',
+  'Siri：12 月 22 日在 iPhone 實機上可用（找水上體驗、選溫泉、開啟 App）；但 App 還沒註冊 App Shortcuts 片語，模擬器的「捷徑」App 裡也找不到 Splash 的動作',
   '每週都有更新，但 Git 到 12 月 19 日才建立（目前 2 個 commit），之前的開發過程沒有 commit 紀錄',
 ]
 export const nextSteps = [
